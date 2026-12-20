@@ -1,0 +1,12 @@
+name: IVX nightly
+on:
+  schedule:
+    - cron: '13 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stress:
+    uses: ivx-dev/.github/.github/workflows/host.yml@51fc06ff52a2a96b6f7f4e8cfa22a22690fe2e54
+    with:
+      mode: stress

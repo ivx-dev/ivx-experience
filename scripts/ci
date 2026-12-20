@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+mode=${1:-host}
+case "$mode" in
+  host) set -- -DIVX_STRESS=OFF ;;
+  stress) set -- -DIVX_STRESS=ON -DCMAKE_CXX_COMPILER=clang++ ;;
+  *) exit 2 ;;
+esac
+out="build/$mode"
+cmake -S . -B "$out" -G Ninja "$@"
+cmake --build "$out"
+(cd "$out" && ctest --output-on-failure)
+if [ "$mode" = stress ]; then
+  "$out/policy_fuzz" -runs=10000 -max_len=400 -seed=42
+fi
