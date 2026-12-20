@@ -101,7 +101,12 @@ class Cabin:
             self.nina = False
             d.lose_nina()
             return [self.choose("nina"), d.active is None]
+        if event == "end_call":
+            return [self.choose("radio"), self.audio["active"]]
         if event == "capture":
+            # Inject a fresh, authorized pre-ring state from the audio double.
+            if self.foreground == "phone":
+                raise ValueError("assistant activation denied during a call")
             active, pending = args
             self.audio.update(active=active, pending=pending)
             return [active, pending, self.audio["generation"]]
@@ -149,7 +154,8 @@ def replay(events):
 def main():
     scenarios = json.loads((root / "scenarios/m0.json").read_text())
     expected = json.loads((root / "expected/m0.json").read_text())
-    if set(scenarios) != set(expected) or len(scenarios) != 8:
+    if (set(scenarios) != set(expected) or len(scenarios) != 8
+            or any(not events for events in scenarios.values())):
         raise ValueError("scenario inventory mismatch")
     for name, events in scenarios.items():
         trace = replay(events)
