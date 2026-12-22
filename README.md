@@ -1,6 +1,13 @@
 # ivx-experience
 IVX L8 experience policy and deterministic host simulation
 
+> **Moved.** This code now lives in
+> [ivx-hmi `experience/attention`](https://github.com/ivx-dev/ivx-hmi/tree/main/experience/attention)
+> (ivx-hmi `cb8b186`), where all of L8 is kept (IVX-IMP §2). The reducer, its
+> tests and `simulator/replay.py` moved without a behaviour change: the eight M0
+> traces replay byte-identically. The ivx integration workspace stopped pinning
+> this repository in `db9c46e`. Nothing here is maintained; make changes in ivx-hmi.
+
 ## M0 host policy
 
 Run `scripts/ci host` on Linux with CMake 3.16+, Ninja and a C++17 compiler.
